@@ -2,6 +2,10 @@
    STYLE UTAMA SABANA LED (100% KOMPATIBEL INDEX & DETAIL 1-6)
 ========================================================= */
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     padding: 0;
@@ -58,11 +62,20 @@ body {
 header {
     background: #0f172a; /* Warna Navy Elegan */
     color: #ffffff;
-    padding-top: 18px;
-    padding-bottom: 18px;
-    min-height: 55px;
+    padding: 16px 0;
     border-bottom: #0284c7 3px solid;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 900;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    overflow: visible;
 }
 
 header a {
@@ -78,22 +91,21 @@ header ul {
     padding: 0;
     margin: 0;
     list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 28px;
 }
 
 header li {
-    float: left;
-    display: inline;
-    padding: 0 15px;
-}
-
-header #branding {
-    float: left;
+    display: inline-block;
+    padding: 0;
 }
 
 header #branding h1 {
     margin: 0;
     font-size: 26px;
     letter-spacing: -0.5px;
+    line-height: 1.2;
 }
 
 header .highlight-led {
@@ -105,13 +117,28 @@ header .highlight-led {
 }
 
 header nav {
-    float: right;
-    margin-top: 6px;
+    margin-top: 0;
 }
 
 header .current a,
 header a:hover {
     color: #38bdf8;
+}
+
+header .nav-cta {
+    background: #16a34a;
+    color: #ffffff;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    display: inline-block;
+}
+
+header .nav-cta:hover {
+    background: #15803d;
+    color: #ffffff;
+    transform: translateY(-1px);
 }
 
 /* =========================
@@ -164,7 +191,8 @@ header a:hover {
     gap: 12px;
     flex-wrap: wrap;
 }
-.showcase-img video {
+.showcase-img video,
+.showcase-img img {
     display: block;
     width: 100%;
     height: auto;
@@ -180,16 +208,31 @@ header a:hover {
     border-radius: 8px;
     font-weight: 600;
     text-decoration: none;
+    transition: all 0.25s ease;
+    display: inline-block;
 }
 
 .btn-primary {
-    background: #0284c7;
+    background: #16a34a;
     color: #ffffff;
+    border: 1px solid #16a34a;
+}
+
+.btn-primary:hover {
+    background: #15803d;
+    border-color: #15803d;
+    transform: translateY(-2px);
 }
 
 .btn-outline {
-    border: 1px solid #0284c7;
-    color: #0284c7;
+    border: 1px solid #16a34a;
+    color: #16a34a;
+}
+
+.btn-outline:hover {
+    background: #dcfce7;
+    color: #15803d;
+    transform: translateY(-2px);
 }
 
 @media (max-width: 768px) {
@@ -268,10 +311,14 @@ header a:hover {
 
 .card-body {
     padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
 }
 
 .card-title {
     color: #0f172a;
+    margin-top: 0;
     margin-bottom: 10px;
     font-size: 18px;
     font-weight: 700;
@@ -282,13 +329,15 @@ header a:hover {
     font-size: 12px;
     color: #0284c7;
     font-weight: 600;
+    margin-top: 0;
     margin-bottom: 10px;
 }
 
 .card-desc {
     font-size: 14px;
     color: #64748b;
-    margin-bottom: 15px;
+    margin-top: 0;
+    margin-bottom: 16px;
     line-height: 1.5;
 }
 
@@ -298,6 +347,8 @@ header a:hover {
     font-weight: 700;
     font-size: 14px;
     display: inline-block;
+    margin-top: auto;
+    padding-top: 6px;
     transition: color 0.2s;
 }
 
@@ -313,24 +364,26 @@ footer {
     background: #0f172a;
     color: #ffffff;
     margin-top: 60px;
-    padding-top: 45px;
+    padding-top: 48px;
+    border-top: 3px solid #0284c7;
     clear: both;
 }
 
 .footer-container {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 30px;
-    padding-bottom: 35px;
+    gap: 32px;
+    padding-bottom: 36px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .footer-col {
-    margin-bottom: 20px;
+    margin-bottom: 12px;
 }
 
 .footer-col h3 {
     font-size: 15px;
+    margin-top: 0;
     margin-bottom: 15px;
     color: #38bdf8;
     text-transform: uppercase;
@@ -338,11 +391,91 @@ footer {
     font-weight: 700;
 }
 
+.footer-brand {
+    background: linear-gradient(90deg, #00f2fe, #4facfe, #00ff87, #ffe600, #ff007f);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 18px;
+    letter-spacing: -0.3px;
+}
+
 .footer-col p {
     color: #94a3b8;
     font-size: 14px;
-    line-height: 1.6;
+    line-height: 1.65;
     margin: 0;
+}
+
+.footer-area-badge {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 9px;
+}
+
+.footer-links a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s ease, padding-left 0.2s ease;
+    display: inline-block;
+}
+
+.footer-links a:hover {
+    color: #38bdf8;
+    padding-left: 4px;
+}
+
+.footer-contact-line {
+    margin-bottom: 8px !important;
+}
+
+.footer-contact-line strong {
+    color: #e2e8f0;
+    font-weight: 600;
+}
+
+.footer-inline-link {
+    color: #38bdf8;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.footer-inline-link:hover {
+    text-decoration: underline;
+}
+
+.footer-wa-btn {
+    display: inline-block;
+    margin-top: 10px;
+    background: #16a34a;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-wa-btn:hover {
+    background: #15803d;
+    transform: translateY(-1px);
 }
 
 .footer-bottom {
@@ -420,7 +553,7 @@ footer {
 }
 
 .tombol-submit {
-    background-color: #0284c7;
+    background-color: #16a34a;
     color: white;
     padding: 10px 24px;
     border: none;
@@ -432,15 +565,411 @@ footer {
 }
 
 .tombol-submit:hover {
-    background-color: #0369a1;
+    background-color: #15803d;
+}
+
+/* =========================
+   HALAMAN ABOUT US
+========================= */
+.about-section {
+    padding: 60px 0;
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.about-profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 44px;
+    align-items: center;
+}
+
+.about-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+}
+
+.about-content h2 {
+    color: #0f172a;
+    font-size: clamp(24px, 2.8vw, 32px);
+    font-weight: 800;
+    line-height: 1.25;
+    margin: 0 0 16px;
+}
+
+.about-content p {
+    color: #475569;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0 0 16px;
+}
+
+.about-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 24px;
+}
+
+.highlight-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.highlight-item strong {
+    display: block;
+    color: #0284c7;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.highlight-item span {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.about-vm-section {
+    padding: 60px 0 20px;
+}
+
+.section-heading h2 {
+    text-align: center;
+    color: #0f172a;
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.section-heading .subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 40px;
+    font-size: 15px;
+}
+
+.visi-misi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 28px;
+}
+
+.about-card {
+    justify-content: flex-start;
+}
+
+.about-tag,
+.about-step {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: #0284c7;
+    background: #e0f2fe;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+}
+
+.about-list {
+    margin: 0;
+    padding-left: 18px;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.about-list li {
+    margin-bottom: 8px;
+}
+
+.keunggulan-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.about-cta-section {
+    padding: 20px 0 10px;
+}
+
+.cta-box {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 36px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 28px;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    box-shadow: 0 16px 35px rgba(15, 23, 42, 0.15);
+}
+
+.cta-text h2 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.cta-text p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.cta-actions {
+    display: flex;
+    gap: 12px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+}
+
+.btn-cta-wa,
+.btn-cta-secondary {
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    display: inline-block;
+}
+
+.btn-cta-wa {
+    background: #25d366;
+    color: #ffffff;
+}
+
+.btn-cta-wa:hover {
+    background: #20ba5a;
+    transform: translateY(-2px);
+}
+
+.btn-cta-secondary {
+    border: 1px solid #38bdf8;
+    color: #38bdf8;
+}
+
+.btn-cta-secondary:hover {
+    background: rgba(56, 189, 248, 0.12);
+    transform: translateY(-2px);
+}
+
+/* =========================
+   HALAMAN PRODUCTS (SERVICES)
+========================= */
+.product-filters {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 34px;
+}
+
+.filter-btn {
+    background: #ffffff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+    border-color: #16a34a;
+    color: #15803d;
+    background: #f0fdf4;
+}
+
+.filter-btn.active {
+    background: #16a34a;
+    color: #ffffff;
+    border-color: #16a34a;
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+}
+
+.product-card {
+    justify-content: flex-start;
+}
+
+.product-card.is-hidden {
+    display: none;
+}
+
+.product-card .card-body {
+    flex-grow: 1;
+}
+
+.product-cat {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #0284c7;
+    background: #e0f2fe;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+
+.product-specs {
+    margin: 0;
+    padding-left: 18px;
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.product-specs li {
+    margin-bottom: 4px;
+}
+
+.product-footer {
+    padding: 16px 20px 20px;
+    border-top: 1px solid #f1f5f9;
+    background: #f8fafc;
+}
+
+.product-price-box {
+    margin-bottom: 12px;
+}
+
+.price-label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.price-value {
+    display: block;
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-top: 2px;
+}
+
+.btn-card-wa {
+    display: block;
+    text-align: center;
+    background: #16a34a;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.btn-card-wa:hover {
+    background: #15803d;
+}
+
+.price-disclaimer {
+    text-align: center;
+    font-size: 13px;
+    color: #64748b;
+    max-width: 780px;
+    margin: 28px auto 0;
+    line-height: 1.6;
+}
+
+.order-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+/* =========================
+   HOME: TRUST BAR & PRODUK UNGGULAN
+========================= */
+.trust-bar {
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 28px 0;
+}
+
+.trust-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.trust-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px 18px;
+}
+
+.trust-item strong {
+    display: block;
+    color: #0f172a;
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.trust-item span {
+    display: block;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.home-products-section {
+    padding: 60px 0;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.home-products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.section-cta-center {
+    text-align: center;
+    margin-top: 36px;
 }
 
 /* =========================
    RESPONSIF (TABLET & HP)
 ========================= */
 @media (max-width: 900px) {
-    .kegiatan-grid {
+    .kegiatan-grid,
+    .keunggulan-grid,
+    .order-steps-grid,
+    .trust-grid,
+    .home-products-grid {
         grid-template-columns: repeat(2, 1fr);
+    }
+    .about-profile-grid,
+    .visi-misi-grid {
+        grid-template-columns: 1fr;
+    }
+    .cta-box {
+        flex-direction: column;
+        align-items: flex-start;
     }
     .footer-container {
         grid-template-columns: repeat(2, 1fr);
@@ -448,21 +977,26 @@ footer {
 }
 
 @media (max-width: 768px) {
-    header #branding,
-    header nav {
-        float: none;
+    header .container {
+        flex-direction: column;
+        gap: 12px;
         text-align: center;
     }
-    header nav {
-        margin-top: 15px;
+    header ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px 18px;
     }
-    header li {
-        float: none;
-        display: inline-block;
-        padding: 5px 8px;
-    }
-    .kegiatan-grid {
+    .kegiatan-grid,
+    .keunggulan-grid,
+    .order-steps-grid,
+    .about-highlights,
+    .trust-grid,
+    .home-products-grid {
         grid-template-columns: 1fr;
+    }
+    .cta-box {
+        padding: 28px 22px;
     }
     #showcase {
         padding: 50px 15px;
